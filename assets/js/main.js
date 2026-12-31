@@ -48,6 +48,26 @@
     else selubung.classList.remove('nyala');
   });
 
+  /* ---------- tabel perbandingan: dua kolom di layar kecil ---------- */
+  const banding = $('.banding'), pilihTipe = $$('[data-banding]'), kecil = matchMedia('(max-width: 760px)'), URUT = ['30-60', '30-72', '36-72', '40-72'];
+  $$('tr:not(.banding__grup)', banding).forEach(tr => {
+    /* kolom 36/72 digabung per kelompok, jadi baris lanjutannya hanya punya tiga sel */
+    const sel = [...tr.children].slice(1), kunci = sel.length === 4 ? URUT : URUT.filter(k => k !== '36-72');
+    sel.forEach((c, i) => { c.dataset.k = kunci[i]; });
+  });
+  const aturBanding = () => {
+    banding.classList.toggle('banding--dua', kecil.matches);
+    const tampil = pilihTipe.map(x => x.value);
+    $$('[data-k]', banding).forEach(c => c.toggleAttribute('data-sembunyi', !tampil.includes(c.dataset.k)));
+    $$('.banding__grup th', banding).forEach(c => { c.colSpan = kecil.matches ? 3 : 5; });
+  };
+  let pasangan = pilihTipe.map(x => x.value);
+  pilihTipe.forEach((x, i) => x.addEventListener('change', () => {
+    if (pilihTipe[1 - i].value === x.value) pilihTipe[1 - i].value = pasangan[i]; /* memilih tipe yang sama berarti menukar */
+    pasangan = pilihTipe.map(y => y.value); aturBanding();
+  }));
+  kecil.addEventListener('change', aturBanding); aturBanding();
+
   /* ---------- simulasi angsuran ---------- */
   const sim = $('#simulasi');
   const hitung = () => {

@@ -25,6 +25,8 @@ Buka http://localhost:8000. Membuka `index.html` langsung dengan klik dua kali j
 
 ## Mengubah harga
 
+Spesifikasi di tabel perbandingan ditulis langsung di `index.html`; samakan dengan `data.js` bila berubah.
+
 Ubah di `assets/js/data.js`; kartu, tabel, simulasi, dan rincian ikut berubah. Samakan juga teks cadangan di `index.html` dan panel info di `tur.html`.
 
 ## Tautan langsung ke tur

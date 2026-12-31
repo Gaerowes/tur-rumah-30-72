@@ -112,13 +112,29 @@ section{position:relative}
 .kartu__catatan{margin:14px 0 18px;font-size:.93rem;color:var(--redup)}
 .kartu .harga{margin-top:auto}
 .banding{margin-top:clamp(56px,7vw,100px)}
-.banding h3{font-size:1.5rem;margin-bottom:18px}
+.banding h3{font-size:1.5rem}
+.banding__ket{color:var(--redup);margin:4px 0 18px}
 .gulir{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:.94rem}
 .banding table{min-width:760px;table-layout:fixed}
 .banding th,.banding td{text-align:left;padding:13px 16px 13px 0;border-bottom:1px solid var(--garis);font-weight:500}
-.banding thead th{font-size:1.1rem;font-weight:700;border-bottom:2px solid var(--arang)}.banding thead td{border-bottom:2px solid var(--arang)}
+.banding thead th{font-size:1.1rem;font-weight:700}.banding thead td,.banding thead th{border-bottom:0}
 .banding tbody th{color:var(--redup)}
+.banding td,.banding tbody th{vertical-align:top;line-height:1.5}
+.banding .banding__grup th{padding-top:34px;color:var(--arang);font-weight:700;font-size:1.02rem}
+.banding__pilih{display:none}
+.banding thead td,.banding thead th{background:#fff;box-shadow:inset 0 -2px var(--arang)}
+@media (min-width:1081px){.banding .gulir{overflow:visible}.banding thead td,.banding thead th{position:sticky;top:68px;z-index:1}}
+/* layar kecil: dua tipe berdampingan, dipilih pengunjung */
+.banding--dua .gulir{overflow:visible}
+.banding--dua table{min-width:0;font-size:.88rem}
+.banding--dua [data-sembunyi]{display:none}
+.banding--dua th,.banding--dua td{padding-right:10px;overflow-wrap:break-word}
+.banding--dua thead td{width:31%}
+.banding--dua thead td,.banding--dua thead th{position:sticky;top:68px;z-index:1}
+.banding--dua .banding__pilih{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.banding__pilih label{flex:1}
+.banding__pilih select{font:inherit;font-weight:600;color:inherit;width:100%;min-height:48px;padding:8px 12px;border:1px solid #87909c;border-radius:0;background:#fff}
 
 /* tur 3D */
 .tiga{background:var(--arang);color:#fff;padding-block:clamp(76px,9vw,136px) clamp(56px,7vw,100px)}
