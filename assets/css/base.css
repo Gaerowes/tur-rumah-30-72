@@ -1,0 +1,43 @@
+/* Token dan elemen dasar, dipakai oleh index.html dan tur.html */
+@font-face{font-family:Montserrat;src:url(../fonts/montserrat.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --biru:#2465ad;--biru-tua:#184a83;--putih:#fff;--arang:#20242b;--arang-2:#2b3039;--kabut:#f4f6f8;--garis:#dbe0e6;--redup:#59616d;--merah:#d81e2c;
+  --kemiringan:7vw; /* irisan diagonal khas sampul katalog */
+  --lembut:cubic-bezier(.2,.7,.2,1);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font:400 1rem/1.65 Montserrat,"Segoe UI",system-ui,sans-serif;color:var(--arang);background:var(--putih);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:default;opacity:.35}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--biru);outline-offset:3px}
+.ikon{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* penampil gambar dengan zoom dan geser */
+.zum{position:relative;overflow:hidden;background:#fff}
+.zum__bidang{display:block;transform-origin:0 0;touch-action:pan-y;user-select:none;-webkit-user-select:none;position:relative}
+.zum__bidang img{width:100%;pointer-events:none;-webkit-user-drag:none}
+.zum[data-besar=true] .zum__bidang{cursor:grab;touch-action:none}
+.zum[data-geser=true] .zum__bidang{cursor:grabbing}
+.zum__alat{position:absolute;right:12px;bottom:12px;display:flex;background:#fff;border:1px solid var(--garis);z-index:2}
+.zum__alat button{width:44px;height:44px;display:grid;place-items:center;border-left:1px solid var(--garis);transition:background .2s,color .2s}
+.zum__alat button:first-child{border-left:0}
+.zum__alat button:hover:not(:disabled){background:var(--biru);color:#fff}
+
+dialog{border:0;padding:0;color:inherit}
+dialog::backdrop{background:rgba(20,24,31,.72)}
+.lb{width:100vw;height:100dvh;max-width:none;max-height:none;background:#fff}
+.lb[open]{display:flex;flex-direction:column}
+.lb__kepala{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 20px;border-bottom:1px solid var(--garis);font-weight:600}
+.lb .zum{flex:1;min-height:0;background:var(--kabut)}
+.lb .zum__bidang{width:100%;height:100%}
+.lb .zum__bidang img{width:100%;height:100%;object-fit:contain}
+.bulat{width:44px;height:44px;display:inline-grid;place-items:center;transition:background .2s}
+.bulat:hover{background:rgba(32,36,43,.08)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
