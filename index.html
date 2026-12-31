@@ -230,12 +230,13 @@ const SAMBUNG=[['carport','depan'],['carport','teras'],['depan','teras'],['teras
  ['tengah','k2a'],['k2a','k2b'],['k2b','kdepan'],['lorong','k1a'],['tengah','k1a'],['k1a','k1b'],['k1b','kbelakang'],
  ['lorong','kma'],['kma','kmb'],['kmb','mandi'],['lorong','b1'],['b1','b2'],['b2','b3'],['b3','b4'],['b4','dapur'],['b3','taman']];
 const tetangga={};for(const [a,b] of SAMBUNG){(tetangga[a]=tetangga[a]||[]).push(b);(tetangga[b]=tetangga[b]||[]).push(a)}
-const bernama=Object.keys(T).filter(k=>T[k][3]);
+const SEMBUNYI=['teras','tamu']; /* tetap dilewati saat berjalan, tapi bukan pilihan */
+const bernama=Object.keys(T).filter(k=>T[k][3]&&!SEMBUNYI.includes(k));
 function rute(a,b){const asal={[a]:null},antre=[a];while(antre.length){const k=antre.shift();if(k===b)break;
   for(const n of tetangga[k])if(!(n in asal)){asal[n]=k;antre.push(n)}}
   const r=[];for(let k=b;k;k=asal[k])r.unshift(k);return r}
 function dekat(a){const hasil=[],lihat=new Set([a]),antre=[...tetangga[a]];while(antre.length){const k=antre.shift();if(lihat.has(k))continue;lihat.add(k);
-  if(T[k][3])hasil.push(k);else antre.push(...tetangga[k])}return hasil}
+  if(bernama.includes(k))hasil.push(k);else antre.push(...tetangga[k])}return hasil}
 
 const cincin={};
 for(const k of bernama){const g=new THREE.Group();
@@ -246,7 +247,7 @@ for(const k of bernama){const g=new THREE.Group();
 
 /* ---------- keadaan dan kamera ---------- */
 const kamJalan=new THREE.PerspectiveCamera(72,1,.04,200),kamTiga=new THREE.PerspectiveCamera(32,1,.5,200),kamDenah=new THREE.OrthographicCamera(-1,1,1,-1,1,80);
-let mode='tiga',kini='tamu',yaw=0,pitch=0,fov=72,orbit={az:-.42,el:.98,zoom:1},gerak=null,tur=null,perlu=true;
+let mode='tiga',kini='carport',yaw=0,pitch=0,fov=72,orbit={az:-.42,el:.98,zoom:1},gerak=null,tur=null,perlu=true;
 function minta(){perlu=true}
 const mata=k=>P(T[k][0],T[k][1],T[k][2]+1.5);
 function arah(dari,ke){const d=ke.clone().sub(dari);return[Math.atan2(-d.x,-d.z),Math.atan2(d.y,Math.hypot(d.x,d.z))]}
@@ -299,7 +300,7 @@ function langkah(now,dt){
     if(tur.lihat>4.2){tur.lihat=0;tur.i=(tur.i+1)%URUT.length;const k=URUT[tur.i];jalan(k,()=>{if(tur)tur.lihat=.001})}
   }
 }
-const URUT=['carport','teras','tamu','tengah','kdepan','kbelakang','mandi','lorong','dapur','taman'];
+const URUT=['carport','tengah','kdepan','kbelakang','mandi','lorong','dapur','taman'];
 function mulaiTur(){
   masuk(URUT[0]);tur={i:0,lihat:.001};
   $('otomatis').setAttribute('aria-pressed','true');$('otomatis').textContent='■ Hentikan tur';
